@@ -98,7 +98,7 @@ void cat_file(const char *filename, cat_flags flags) {
 
 int main(int argc, char *argv[]) {
   if (argc < 2) {
-    print_error("usage: s21_cat [OPTION]... [FILE]...");
+    print_error("n/a");
     return 1;
   }
 

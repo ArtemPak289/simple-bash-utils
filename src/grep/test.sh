@@ -5,8 +5,8 @@ FILE1=../text.txt
 FILE2=../text2.txt  
 PATTERN_FILE=patterns.txt  
 
-echo "верь" > $FILE2
-echo "Another line" >> $FILE2
+echo "Another" > $FILE2
+echo "line" >> $FILE2
 echo "Test pattern" >> $FILE2
 
 echo "you" > $PATTERN_FILE
@@ -20,17 +20,17 @@ diff -s my_grep.txt orig_grep.txt && echo "basic match"
 # fuck register
 $GREP -i hello $FILE1 > my_grep.txt
 grep -i hello $FILE1 > orig_grep.txt
-diff -s my_grep.txt orig_grep.txt && echo "-i"
+diff -s my_grep.txt orig_grep.txt && echo "-i works"
 
 # reverse
 $GREP -v Hello $FILE1 > my_grep.txt
 grep -v Hello $FILE1 > orig_grep.txt
-diff -s my_grep.txt orig_grep.txt && echo "-v"
+diff -s my_grep.txt orig_grep.txt && echo "-v works"
 
 # count
 $GREP -c Hello $FILE1 > my_grep.txt
 grep -c Hello $FILE1 > orig_grep.txt
-diff -s my_grep.txt orig_grep.txt && echo "-c"
+diff -s my_grep.txt orig_grep.txt && echo "-c works"
 
 # number string
 $GREP -n Hello $FILE1 > my_grep.txt

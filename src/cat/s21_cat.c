@@ -2,6 +2,29 @@
 
 #include "../common/common.h"
 
+int main(int argc, char *argv[]) {
+  if (argc < 2) {
+    print_error("n/a");
+    return 1;
+  }
+
+  cat_flags flags = {false, false, false, false, false};
+
+  int file_index = 1;  // show which flag is work now
+  parse_cat_flags(argc, argv, &flags, &file_index);
+
+  if (file_index >= argc) {
+    print_error("n/a");
+    return 1;
+  }
+
+  for (int i = file_index; i < argc; i++) {
+    cat_file(argv[i], flags);
+  }
+
+  return 0;
+}
+
 // parsing func
 void parse_cat_flags(int argc, char *argv[], cat_flags *flags,
                      int *file_index) {
@@ -18,7 +41,7 @@ void parse_cat_flags(int argc, char *argv[], cat_flags *flags,
       } else if (strcmp(argv[i], "-T") == 0) {
         flags->t = true;
       } else {
-        for (int j = 1; argv[i][j] != '\0'; j++) {
+        for (int j = 1; argv[i][j] != '\0'; j++) {      //input value
           switch (argv[i][j]) {
             case 'b':
               flags->b = true;
@@ -94,27 +117,4 @@ void cat_file(const char *filename, cat_flags flags) {
   }
 
   fclose(fp);
-}
-
-int main(int argc, char *argv[]) {
-  if (argc < 2) {
-    print_error("n/a");
-    return 1;
-  }
-
-  cat_flags flags = {false, false, false, false, false};
-
-  int file_index = 1;  // show which flag is work now
-  parse_cat_flags(argc, argv, &flags, &file_index);
-
-  if (file_index >= argc) {
-    print_error("n/a");
-    return 1;
-  }
-
-  for (int i = file_index; i < argc; i++) {
-    cat_file(argv[i], flags);
-  }
-
-  return 0;
 }

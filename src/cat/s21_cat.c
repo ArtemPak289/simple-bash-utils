@@ -10,7 +10,7 @@ int main(int argc, char *argv[]) {
 
   cat_flags flags = {false, false, false, false, false};
 
-  int file_index = 1;  // show which flag is work now
+  int file_index = 1;  
   parse_cat_flags(argc, argv, &flags, &file_index);
 
   if (file_index >= argc) {

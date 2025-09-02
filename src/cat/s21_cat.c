@@ -10,7 +10,7 @@ int main(int argc, char *argv[]) {
 
   cat_flags flags = {false, false, false, false, false};
 
-  int file_index = 1;  
+  int file_index = 1;
   parse_cat_flags(argc, argv, &flags, &file_index);
 
   if (file_index >= argc) {
@@ -41,7 +41,7 @@ void parse_cat_flags(int argc, char *argv[], cat_flags *flags,
       } else if (strcmp(argv[i], "-T") == 0) {
         flags->t = true;
       } else {
-        for (int j = 1; argv[i][j] != '\0'; j++) {      //input value
+        for (int j = 1; argv[i][j] != '\0'; j++) {  // input value
           switch (argv[i][j]) {
             case 'b':
               flags->b = true;
@@ -75,7 +75,7 @@ void parse_cat_flags(int argc, char *argv[], cat_flags *flags,
 }
 
 void cat_file(const char *filename, cat_flags flags) {
-  FILE *fp = fopen(filename, "r");
+  FILE *fp = fopen(filename, "r"); //change to func from common
   if (!fp) {
     print_error("n/a");
     return;

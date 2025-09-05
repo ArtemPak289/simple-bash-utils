@@ -10,24 +10,23 @@ int main(int argc, char *argv[]) {
 
   cat_flags flags = {false, false, false, false, false};
 
-  int file_index = 1;
-  parse_cat_flags(argc, argv, &flags, &file_index);
+  int index = 1;
+  parse(argc, argv, &flags, &index);
 
-  if (file_index >= argc) {
+  if (index >= argc) {
     print_error("n/a");
     return 1;
   }
 
-  for (int i = file_index; i < argc; i++) {
-    cat_file(argv[i], flags);
+  for (int i = index; i < argc; i++) {
+    cat(argv[i], flags);
   }
 
   return 0;
 }
 
 // parsing func
-void parse_cat_flags(int argc, char *argv[], cat_flags *flags,
-                     int *file_index) {
+void parse(int argc, char *argv[], cat_flags *flags, int *index) {
   for (int i = 1; i < argc; i++) {
     if (argv[i][0] == '-') {
       if (strcmp(argv[i], "--number-nonblank") == 0) {
@@ -36,12 +35,12 @@ void parse_cat_flags(int argc, char *argv[], cat_flags *flags,
         flags->n = true;
       } else if (strcmp(argv[i], "--squeeze-blank") == 0) {
         flags->s = true;
-      } else if (strcmp(argv[i], "-E") == 0) {
+      } else if (strcmp(argv[i], "--show-ends") == 0) {
         flags->e = true;
-      } else if (strcmp(argv[i], "-T") == 0) {
+      } else if (strcmp(argv[i], "--show-tabs") == 0) {
         flags->t = true;
       } else {
-        for (int j = 1; argv[i][j] != '\0'; j++) {  // input value
+        for (int j = 1; argv[i][j] != '\0'; j++) {
           switch (argv[i][j]) {
             case 'b':
               flags->b = true;
@@ -68,14 +67,14 @@ void parse_cat_flags(int argc, char *argv[], cat_flags *flags,
         }
       }
     } else {
-      *file_index = i;
+      *index = i;
       break;
     }
   }
 }
 
-void cat_file(const char *filename, cat_flags flags) {
-  FILE *fp = fopen(filename, "r"); //change to func from common
+void cat(const char *filename, cat_flags flags) {
+  FILE *fp = fopen(filename, "r");
   if (!fp) {
     print_error("n/a");
     return;
@@ -83,18 +82,18 @@ void cat_file(const char *filename, cat_flags flags) {
 
   int c, prev = '\n';
   int line_num = 1;
-  int empty_count = 0;
+  int count = 0;
   bool squeeze = false;
 
   while ((c = fgetc(fp)) != EOF) {
     if (flags.s && c == '\n' && prev == '\n') {
-      empty_count++;
-      if (empty_count > 1) {
+      count++;
+      if (count > 1) {
         squeeze = true;
         continue;
       }
     } else {
-      empty_count = 0;
+      count = 0;
       squeeze = false;
     }
 

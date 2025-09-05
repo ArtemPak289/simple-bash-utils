@@ -8,7 +8,7 @@
 typedef struct {
   bool b, e, n, s, t;
 } cat_flags;
-void parse_cat_flags(int argc, char *argv[], cat_flags *flags, int *file_index);
-void cat_file(const char *filename, cat_flags flags);
+void parse(int argc, char *argv[], cat_flags *flags, int *file_index);
+void cat(const char *filename, cat_flags flags);
 
 #endif

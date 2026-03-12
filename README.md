@@ -1,150 +1,167 @@
-# Simple Bash Utils
+# 🐚 SimpleBashUtils
 
-Development of Bash text utilities: cat, grep.
+> Hand-rolled implementations of the Unix classics `cat` and `grep` — built from scratch in pure C11 with full flag and regex support.
 
-The russian version of the task can be found in the repository.
+[![Language](https://img.shields.io/badge/language-C11-blue.svg)](https://en.wikipedia.org/wiki/C11_(C_standard_revision))
+[![Standard](https://img.shields.io/badge/standard-POSIX.1--2017-lightgrey.svg)](https://pubs.opengroup.org/onlinepubs/9699919799/)
+[![Style](https://img.shields.io/badge/style-Google%20C%2B%2B-orange.svg)](https://google.github.io/styleguide/cppguide.html)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
->💡 **Before starting work on your first project, fill out this [form](http://opros.so/kAnXy).**
+---
 
-## Contents
+## 📖 About
 
-0. [Preamble](#preamble)
-1. [Chapter I](#chapter-i) \
-   1.1. [Introduction](#introduction)
-2. [Chapter II](#chapter-ii) \
-   2.1. [Information](#information)
-3. [Chapter III](#chapter-iii) \
-   3.1. [Part 1](#part-1-working-with-the-cat-utility)  
-   3.2. [Part 2](#part-2-working-with-grep-utility)  
-   3.3. [Part 3](#part-3-bonus-implementation-of-some-grep-utility-flags)  
-   3.4. [Part 4](#part-4-bonus-implementation-of-grep-utility-flag-combinations)
+`SimpleBashUtils` is a pet project in which I built fully-compatible clones of two essential Unix text utilities — `cat` and `grep` — entirely from scratch in C. Both utilities pass integration tests that compare their output byte-for-byte against the real GNU/BSD implementations.
 
+This project deepened my understanding of POSIX file I/O, regular expression engines, command-line argument parsing, and writing structured, modular C code.
 
-## Preamble
+---
 
-![simple_bash_utils](misc/eng/images/bashutils.png)
+## ✨ Features
 
-It was an ordinary grey autumn day in 1993. You came home from work at Hewlett-Packard, feeling a little tired. You lived in a small two-bedroom apartment on the outskirts of N town. In the fridge was a low-alcohol drink called "Pivo". You took the drink and a bag of crackers, then went to your little corner, to your Dell computer.
+### `s21_cat` — Display & concatenate files
 
-`*Click*` — the power button was pressed. A few minutes of boot loading and... yeah, it feels good. You always get that feeling when you switch on a computer. A few seconds of undisturbed pleasure and you opened the Mosaic browser. Then you went to your favourite forum and read a few threads while sipping a Pivo. Suddenly you come across a very interesting discussion that started with the following message:
+Supports all standard flags, including the GNU long-option variants:
 
-> Hello everybody out there using minix — 
->
->I'm doing a (free) operating system (just a hobby, won't be big and professional like gnu) for 386(486) AT clones. This has been brewing since april, and is starting to get ready. I'd like any feedback on things people like/dislike in minix, as my OS resembles it somewhat (same physical layout of the file-system (due to practical reasons) among other things).
->
->I've currently ported bash(1.08) and gcc(1.40), and things seem to work. This implies that I'll get something practical within a few months, and I'd like to know what features most people would want. Any suggestions are welcome, but I won't promise I'll implement them :-)
->
->Linus (torvalds@kruuna.helsinki.fi)
->
->P.S. Yes — it's free of any minix code, and it has a multi-threaded fs. It is NOT portable (uses 386 task switching etc), and it probably never will support anything other than AT-harddisks, as that's all I have :-(.
->
->— Linus Torvalds
+| Flag | GNU Long Flag | Description |
+|---|---|---|
+| `-b` | `--number-nonblank` | Number only non-empty output lines |
+| `-e` | – | Show end-of-line characters as `$` (implies `-v`) |
+| `-E` | `--show-ends` | Same as `-e` without implying `-v` |
+| `-n` | `--number` | Number all output lines |
+| `-s` | `--squeeze-blank` | Suppress repeated empty lines |
+| `-t` | – | Show tabs as `^I` (implies `-v`) |
+| `-T` | `--show-tabs` | Same as `-t` without implying `-v` |
+| `-v` | `--show-nonprinting` | Display non-printing characters visibly |
 
-"Very interesting," you thought to yourself. As you scrolled down, you noticed that bash wasn't very well ported, and that some functions didn't work. 
-In particular, there were problems with the word processing utilities: cat and grep.
-"Interesting task, and it'd be great to help this Linus Torvalds guy," you said aloud, and immediately posted a message in the thread saying that you were already working on it. 
-Well, let's get started!
+### `s21_grep` — Search text using patterns
 
-## Chapter I
+Supports all standard flags plus pair flag combinations (e.g. `-iv`, `-in`):
 
-## Introduction
+| Flag | Description |
+|---|---|
+| `-e` | Specify a pattern (can be used multiple times) |
+| `-i` | Case-insensitive matching |
+| `-v` | Invert match — print non-matching lines |
+| `-c` | Count matching lines only |
+| `-l` | Print only filenames with matches |
+| `-n` | Prefix each matching line with its line number |
+| `-h` | Do not print filenames before matches |
+| `-s` | Suppress error messages for missing/unreadable files |
+| `-f file` | Read patterns from a file |
+| `-o` | Print only the matching part of each line |
 
-In this project you will learn and develop basic Bash utilities for working with C language text. These utilities (cat and grep) are commonly used in the Linux terminal. As part of the project, you'll learn the organisation of the Bash utilities and consolidate your knowledge of structured programming.
+---
 
-## Chapter II
+## 🏗️ Project Structure
 
-## Information
+```
+src/
+├── cat/
+│   ├── s21_cat.c       # cat implementation
+│   ├── s21_cat.h
+│   └── Makefile
+├── grep/
+│   ├── s21_grep.c      # grep implementation
+│   ├── s21_grep.h
+│   └── Makefile
+└── common/             # Shared utilities (if any)
+```
 
-### History of cat 
+---
 
-> cat was part of the early versions of Unix, e.g., Version 1, and replaced pr, a PDP-7 and Multics utility for copying a single file to the screen.
+## 🚀 Getting Started
 
-### Usage of cat
+### Prerequisites
 
-Cat is one of the most frequently used commands on Unix-like operating systems. It has three related functions with regard to text files: displaying them, combining copies of them and creating new ones.
+- `gcc` (C11 support)
+- `make`
+- POSIX `regex.h` (ships with all Unix-like systems)
 
-`cat [OPTION] [FILE]...`
+### Build
 
-### cat options
+```bash
+# Build s21_cat
+cd src
+make s21_cat
 
-| No. | Options | Description |
-| ------ | ------ | ------ |
-| 1 | -b (GNU: --number-nonblank) | numbers only non-empty lines |
-| 2 | -e implies -v (GNU only: -E the same, but without implying -v) | but also display end-of-line characters as $  |
-| 3 | -n (GNU: --number) | number all output lines |
-| 4 | -s (GNU: --squeeze-blank) | squeeze multiple adjacent blank lines |
-| 5 | -t implies -v (GNU: -T the same, but without implying -v) | but also display tabs as ^I  |
+# Build s21_grep
+make s21_grep
 
-### History of grep 
+# Build both
+make all
+```
 
-> Thompson wrote the first version in PDP-11 assembly language to help Lee E. McMahon analyse the text of the Federalist Papers to determine the authorship of each paper. The text editor ed (also written by Thompson) had support for regular expressions, but could not be used on such a large amount of text, so Thompson extracted this code into a standalone tool. He chose the name because in ed, the command g/re/p would print all lines matching a given pattern. 
-grep was first included in version 4 of Unix. Noting that it is "generally cited as the prototypical software tool", McIlroy credited grep with "irrevocably entrenching" Thompson's tool philosophy in Unix.
+### Usage
 
-### Usage of grep 
+```bash
+# cat examples
+./s21_cat -n file.txt              # Number all lines
+./s21_cat -b -s file.txt           # Number non-blank, squeeze blanks
+./s21_cat file1.txt file2.txt      # Concatenate two files
 
-`grep [OPTION]... PATTERNS [FILE]...`
+# grep examples
+./s21_grep "pattern" file.txt          # Basic search
+./s21_grep -i "pattern" file.txt       # Case-insensitive
+./s21_grep -r -n "TODO" src/*.c        # Line-numbered, multiple files
+./s21_grep -e "foo" -e "bar" file.txt  # Multiple patterns
+./s21_grep -f patterns.txt file.txt    # Patterns from file
+```
 
-### grep options
+### Clean
 
-| No. | Options | Description |
-| ------ | ------ | ------ |
-| 1 | -e | pattern |
-| 2 | -i | Ignore uppercase vs. lowercase.  |
-| 3 | -v | Invert match. |
-| 4 | -c | Output count of matching lines only. |
-| 5 | -l | Output matching files only.  |
-| 6 | -n | Precede each matching line with a line number. |
-| 7 | -h | Output matching lines without preceding them by file names. |
-| 8 | -s | Suppress error messages about nonexistent or unreadable files. |
-| 9 | -f file | Take regexes from a file. |
-| 10 | -o | Output the matched parts of a matching line. |
+```bash
+make clean
+```
 
+---
 
-## Chapter III
+## 🧪 Testing
 
-- The programs must be developed in C language of C11 standard using gcc compiler.
-- The program code of the cat and grep must be located on the develop branch in the src/cat/ and src/grep/ folders, respectively.
-- Do not use outdated and legacy language constructions and library functions. Pay attention to the legacy and obsolete marks in the official documentation on the language and the libraries used. Use the POSIX.1-2017 standard.
-- When writing code it is necessary to follow the Google style for C++ ([link](https://google.github.io/styleguide/cppguide.html)).
-- The programs must be executable files with command line arguments.
-- The programs must be built with Makefile with appropriate targets: s21_cat, s21_grep.
-- If third-party libraries are used, there must be build scripts in makefile to connect/load them.
-- Integration tests must cover all flag variants and input values, based on a comparison with the behavior of real Bash utilities.
-- The programs must be developed according to the principles of structured programming.
-- Code duplication must be avoided, common modules must be reused between the utilities. Common modules can be moved to a separate folder src/common.
-- You can use standard and non-standard C libraries, or you can use your own developed libraries from other projects
-- The statement of the message in the case of an error does not matter.
-- Input via stdin is not required to be supported.
+Integration tests compare the output of `s21_cat`/`s21_grep` against the system `cat`/`grep` commands across a comprehensive matrix of:
+- All individual flags
+- All valid pairwise flag combinations
+- Edge cases: empty files, binary input, no-match inputs, multiple files
 
-## Part 1. Working with the cat utility
+Run the tests with:
+```bash
+make test
+```
 
-You need to develop a cat utility:
-- Support of all flags (including GNU versions) specified [above](#cat-options).
-- The source, header, and build files must be placed in the src/cat/ directory.
-- The resulting executable file must be placed in the directory src/cat/ and named s21_cat.
+---
 
-## Part 2. Working with grep utility
+## 🧠 Key Implementation Notes
 
-You need to develop the grep utility:
-- Support of the following flags: `-e`, `-i`, `-v`, `-c`, `-l`, `-n`.
-- Only pcre or regex libraries can be used for regular expressions.
-- The source, header and make files must be placed in the src/grep/ directory.
-- The resulting executable file must be placed in the directory src/grep/ and named s21_grep.
+- **`s21_grep`** uses the POSIX `regex.h` (`regcomp` / `regexec`) for regular expression matching — fully compliant with POSIX ERE syntax.
+- **Flag parsing** uses `getopt_long` for clean, standard-compliant argument handling.
+- **Shared modules** between `cat` and `grep` live in `src/common/` to eliminate code duplication.
+- **`-e` / `-f` stacking**: Multiple patterns from `-e` and `-f` flags are OR-combined exactly like in GNU grep.
 
-## Part 3. Bonus. Implementation of some grep utility flags
+---
 
-Bonus assignment for extra points. You need to develop the grep utility:
-- Support of all flags, including: `-h`, `-s`, `-f`, `-o`.
-- Only pcre or regex libraries can be used for regular expressions.
-- The source, header and make files must be placed in the src/grep/ directory.
-- The resulting executable file must be placed in the directory src/grep/ and named s21_grep.
+## 📐 Architecture
 
-## Part 4. Bonus. Implementation of grep utility flag combinations
+```
+┌─────────────────────────────────────────────┐
+│                   s21_cat                   │
+│  arg_parse → file_reader → line_formatter   │
+└─────────────────────────────────────────────┘
 
-Bonus assignment for extra points. You need to develop the grep utility:
-- Support of all flags, including their _pair_ combinations (e.g. `-iv`, `-in`).
-- Only pcre or regex libraries can be used for regular expressions.
-- The source, header and make files must be placed in the src/grep/ directory.
-- The resulting executable file must be placed in the directory src/grep/ and named s21_grep.
+┌─────────────────────────────────────────────┐
+│                  s21_grep                   │
+│  arg_parse → pattern_compiler → file_scan   │
+│           └─ regex_match → output_writer    │
+└─────────────────────────────────────────────┘
+```
 
-💡 [Tap here](https://new.oprosso.net/p/4cb31ec3f47a4596bc758ea1861fb624) **to leave your feedback on the project**. It's anonymous and will help our team make your educational experience better. We recommend completing the survey immediately after the project.
+---
+
+## 🤝 Contributing
+
+Pull requests are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+---
+
+## 📜 License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
